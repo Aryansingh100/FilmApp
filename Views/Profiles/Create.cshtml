@@ -1,0 +1,27 @@
+@model IEnumerable<DatingApp.Models.Profile>
+@{
+    ViewData["Title"] = "Profiles";
+    var currentId = ViewBag.CurrentId as int?;
+}
+<h2>Profiles</h2>
+<p>Tip: use ?currentId=1 to simulate a logged-in user when testing matches.</p>
+
+<div class="profiles-grid">
+@foreach (var p in Model)
+{
+    <div class="card">
+        <h3>@p.Name</h3>
+        <p><strong>Location:</strong> @p.Location</p>
+        <p><strong>Preferred Location:</strong> @p.PreferredLocation</p>
+        <p><strong>Genres:</strong> @p.FavoriteGenres</p>
+        <p>
+            <a href="/Profiles/Details/@p.Id">Details</a> | 
+            <a href="/Profiles/Edit/@p.Id">Edit</a>
+            @if (currentId != null)
+            {
+                <text> | <a href="/Profiles/Matches?profileId=@currentId">View Matches</a></text>
+            }
+        </p>
+    </div>
+}
+</div>

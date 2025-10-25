@@ -1,0 +1,9 @@
+C:\Users\brete\Summer 2025\LoveBoxd\DatingApp\obj\Debug\net9.0\DatingApp.csproj.AssemblyReference.cache
+C:\Users\brete\Summer 2025\LoveBoxd\DatingApp\obj\Debug\net9.0\rpswa.dswa.cache.json
+C:\Users\brete\Summer 2025\LoveBoxd\DatingApp\obj\Debug\net9.0\DatingApp.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\brete\Summer 2025\LoveBoxd\DatingApp\obj\Debug\net9.0\DatingApp.AssemblyInfoInputs.cache
+C:\Users\brete\Summer 2025\LoveBoxd\DatingApp\obj\Debug\net9.0\DatingApp.AssemblyInfo.cs
+C:\Users\brete\Summer 2025\LoveBoxd\DatingApp\obj\Debug\net9.0\DatingApp.csproj.CoreCompileInputs.cache
+C:\Users\brete\Summer 2025\LoveBoxd\DatingApp\obj\Debug\net9.0\DatingApp.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\brete\Summer 2025\LoveBoxd\DatingApp\obj\Debug\net9.0\DatingApp.RazorAssemblyInfo.cache
+C:\Users\brete\Summer 2025\LoveBoxd\DatingApp\obj\Debug\net9.0\DatingApp.RazorAssemblyInfo.cs

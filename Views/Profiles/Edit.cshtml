@@ -1,0 +1,26 @@
+@model DatingApp.Models.Profile
+@{
+    ViewData["Title"] = "Edit Profile";
+}
+<h2>Edit Profile</h2>
+
+<form method="post" class="form">
+    <input type="hidden" asp-for="Id" />
+    <label>Name</label>
+    <input asp-for="Name" />
+    <label>Location</label>
+    <input asp-for="Location" />
+    <label>Preferred Location</label>
+    <input asp-for="PreferredLocation" />
+    <label>Favorite Genres</label>
+    <input asp-for="FavoriteGenres" />
+    <label>Favorite Films</label>
+    <input asp-for="FavoriteFilms" />
+    <label>Favorite Directors</label>
+    <input asp-for="FavoriteDirectors" />
+    <label>Upcoming Films</label>
+    <input asp-for="UpcomingFilms" />
+    <label>Letterboxd ID</label>
+    <input asp-for="LetterboxdId" />
+    <button type="submit" class="btn">Save</button>
+</form>

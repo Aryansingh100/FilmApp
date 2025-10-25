@@ -31,7 +31,7 @@ namespace DatingApp.Controllers
         {
             if (ModelState.IsValid)
             {
-                _context.Add(profile)
+                _context.Add(profile);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
