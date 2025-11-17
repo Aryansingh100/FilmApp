@@ -23,7 +23,10 @@ namespace DatingApp.Controllers
         }
 
         // GET: /Profiles/Create
-        public IActionResult Create() => View();
+        public IActionResult Create()
+            {
+                return View(new Profile());
+            }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -88,24 +91,26 @@ namespace DatingApp.Controllers
             if (me == null) return NotFound();
 
             var all = await _context.Profiles.Where(p => p.Id != profileId.Value).ToListAsync();
-            var myGenres = (me.FavoriteGenres ?? "")
-                .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            var myGenres = (me.FavoriteGenres ?? new List<string>())
                 .Select(g => g.ToLowerInvariant())
                 .ToHashSet();
 
             var matches = all.Where(other =>
-            {
-                var locationMatch = string.Equals(other.Location?.Trim(), me.PreferredLocation?.Trim(), StringComparison.OrdinalIgnoreCase)
-                    && string.Equals(me.Location?.Trim(), other.PreferredLocation?.Trim(), StringComparison.OrdinalIgnoreCase);
+{
+            // Match by distance
+            var distanceMatch = Math.Abs(me.DistancePreference - other.DistancePreference) <= 10;
+            if (!distanceMatch) return false;
 
-                if (!locationMatch) return false;
+            // Match by genres
+            var myGenres = (me.FavoriteGenres ?? new List<string>())
+                .Select(g => g.ToLowerInvariant())
+                .ToHashSet();
 
-                var otherGenres = (other.FavoriteGenres ?? "")
-                    .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
-                    .Select(g => g.ToLowerInvariant())
-                    .ToHashSet();
+            var otherGenres = (other.FavoriteGenres ?? new List<string>())
+                .Select(g => g.ToLowerInvariant())
+                .ToHashSet();
 
-                return myGenres.Overlaps(otherGenres);
+            return myGenres.Overlaps(otherGenres);
             }).ToList();
 
             ViewBag.Me = me;

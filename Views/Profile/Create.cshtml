@@ -1,0 +1,70 @@
+@model DatingApp.Models.Profile
+@{
+    ViewData["Title"] = "Create Profile";
+}
+
+<h2>Create a New Profile</h2>
+
+<form asp-action="Create" method="post" class="form-container">
+    <div class="form-group">
+        <label asp-for="Name"></label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Location"></label>
+        <input asp-for="Location" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="DistancePreference">Max Match Distance (km)</label>
+        <input asp-for="DistancePreference" type="number" class="form-control" />
+    </div>
+
+    <div id="genres-section" class="form-group">
+        <label>Favorite Genres</label>
+        <div id="genres-list"></div>
+        <button type="button" class="btn btn-secondary" onclick="addGenre()">Add Genre</button>
+    </div>
+
+    <div id="films-section" class="form-group">
+        <label>Favorite Films</label>
+        <div id="films-list"></div>
+        <button type="button" class="btn btn-secondary" onclick="addFilm()">Add Film</button>
+    </div>
+
+    <div id="directors-section" class="form-group">
+        <label>Favorite Directors</label>
+        <div id="directors-list"></div>
+        <button type="button" class="btn btn-secondary" onclick="addDirector()">Add Director</button>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="LetterboxdId"></label>
+        <input asp-for="LetterboxdId" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save</button>
+</form>
+
+@section Scripts {
+<script>
+function addGenre() {
+    const div = document.createElement("div");
+    div.innerHTML = `<input name="FavoriteGenres" class="form-control mt-1" placeholder="Genre" />`;
+    document.getElementById("genres-list").appendChild(div);
+}
+function addFilm() {
+    const div = document.createElement("div");
+    div.innerHTML = `<input name="FavoriteFilms" class="form-control mt-1" placeholder="Film" />`;
+    document.getElementById("films-list").appendChild(div);
+}
+function addDirector() {
+    const div = document.createElement("div");
+    div.innerHTML = `<input name="FavoriteDirectors" class="form-control mt-1" placeholder="Director" />`;
+    document.getElementById("directors-list").appendChild(div);
+}
+</script>
+}
+
+

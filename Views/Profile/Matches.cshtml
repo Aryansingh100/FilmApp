@@ -1,0 +1,20 @@
+@model IEnumerable<DatingApp.Models.Match>
+
+<h2>Mutual Matches</h2>
+
+@if (!Model.Any())
+{
+    <p>No mutual matches yet.</p>
+}
+else
+{
+    foreach (var match in Model)
+    {
+        var other = match.FromProfile ?? match.ToProfile;
+        <div class="card mt-3 p-3">
+            <h4>@other?.Name</h4>
+            <p><strong>Location:</strong> @other?.Location</p>
+            <p><strong>Genres:</strong> @string.Join(", ", other?.FavoriteGenres ?? new List<string>())</p>
+        </div>
+    }
+}

@@ -1,0 +1,37 @@
+@model IEnumerable<DatingApp.Models.Profile>
+
+@{
+    var me = ViewBag.Me as DatingApp.Models.Profile;
+}
+
+<h2>Discover Nearby Profiles</h2>
+
+@if (me == null)
+{
+    <p>Your profile could not be loaded. Please go back to the main page.</p>
+}
+else if (!Model.Any())
+{
+    <p>No nearby profiles found within your preferred distance.</p>
+}
+else
+{
+    foreach (var p in Model)
+    {
+        <div class="card mt-3 p-3">
+            <h4>@p.Name</h4>
+            <p><strong>Location:</strong> @p.Location</p>
+            <p><strong>Genres:</strong> @string.Join(", ", p.FavoriteGenres ?? new List<string>())</p>
+            <form asp-action="Accept" method="post">
+                <input type="hidden" name="fromId" value="@me.Id" />
+                <input type="hidden" name="toId" value="@p.Id" />
+                <button type="submit" class="btn btn-success">Accept</button>
+            </form>
+            <form asp-action="Reject" method="post" class="mt-1">
+                <input type="hidden" name="fromId" value="@me.Id" />
+                <input type="hidden" name="toId" value="@p.Id" />
+                <button type="submit" class="btn btn-danger">Reject</button>
+            </form>
+        </div>
+    }
+}

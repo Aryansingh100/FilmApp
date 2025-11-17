@@ -1,0 +1,18 @@
+@model DatingApp.Models.Profile
+@{
+    ViewData["Title"] = "Profile Details";
+}
+<h2>@Model.Name</h2>
+
+<p><strong>Location:</strong> @Model.Location</p>
+<p><strong>Preferred Location:</strong> @Model.DistancePreference</p>
+<p><strong>Genres:</strong> @Model.FavoriteGenres</p>
+<p><strong>Favorite Films:</strong> @Model.FavoriteFilms</p>
+<p><strong>Favorite Directors:</strong> @Model.FavoriteDirectors</p>
+<p><strong>Upcoming Films:</strong> @Model.UpcomingFilms</p>
+
+@if (!string.IsNullOrWhiteSpace(Model.LetterboxdId))
+{
+    <p><strong>Letterboxd:</strong> 
+       <a href="https://letterboxd.com/@Model.LetterboxdId" target="_blank">@Model.LetterboxdId</a></p>
+}
